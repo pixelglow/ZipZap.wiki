@@ -1,8 +1,8 @@
 ## Easy-to-use interface
 
-#### Archive classes
+### Archive classes
 
-#### Archive entry classes
+### Archive entry classes
 
 The *ZZArchiveEntry* class is a class cluster that serves as a facade for both existing (*ZZOldArchiveEntry*) and new (*ZZNewArchiveEntry*) entries. You can inspect zip entry fields through the corresponding property.
 
