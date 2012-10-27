@@ -38,9 +38,11 @@ If the entries at the end are compressed, the zip file write may end up faster t
 
 ## File format compatibility
 
-Zipzap closely follows the zip file format specification. In particular, we support reading xxx. However any data descriptors need to be prefaced with the right signature. We currently don't support Zip64 or encrypted zip files (but we could, in the future).
-Zipzap writes xxx.
-Zipzap features an extensive unit test suite that tests the library against the command-line zip, unzip and zipinfo tools.
+*Zipzap* closely follows the zip file format specification. In particular, we support reading xxx. However any data descriptors need to be prefaced with the right signature. We currently don't support Zip64 or encrypted zip files (but we could, in the future).
+
+*Zipzap* writes xxx.
+
+*Zipzap* features an extensive unit test suite that tests the library against the command-line zip, unzip and zipinfo tools.
 
 ### Alternatives
 
