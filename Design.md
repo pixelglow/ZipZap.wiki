@@ -44,12 +44,12 @@ If the entries at the end are compressed, the zip file write may end up faster t
 
 *Zipzap* features an extensive unit test suite that tests the library against the command-line zip, unzip and zipinfo tools.
 
-### Alternatives
+## Alternatives
 
-## File formats
+### File formats
 
 * *plist*
 
-## Libraries
+### Libraries
 
 * *minizip*
