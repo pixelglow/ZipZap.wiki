@@ -6,4 +6,4 @@ The zip file is an ideal container for compound Objective-C documents. Zip files
 - **Efficient implementation**: We've optimized zip file reading and writing to reduce virtual memory pressure and disk file thrashing. Depending on how your compound document is organized, changing a single entry  can be faster than writing the same data to a separate file.
 - **File format compatibility**: Since *zipzap* closely follows the [zip file format specification](http://www.pkware.com/documents/casestudies/APPNOTE.TXT), it is works with most Mac, Linux and Windows zip tools.
 
-DesignDocument
+[[Design]]
