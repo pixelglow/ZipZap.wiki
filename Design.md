@@ -22,15 +22,19 @@ Instead of explicitly reading in portions of the zip file, we make a read-only m
 
 ### Zip file writing
 
-You can supply new entry content just-in-time while writing out the zip file, instead of all-at-once before writing. This technique uses blocks that are called back during writing. In particular, you can use streaming API like NSStream and CGDataConsumer to save even more memory.
+You can supply new entry content just-in-time while writing out the zip file, instead of all-at-once before writing. This technique uses blocks that are called back while writing to the open zip file handle. In particular, you can use streaming API like NSStream and CGDataConsumer to save even more memory.
 
-* New deflated entries either use, wrap or just provide a ZZDeflateOutputStream instance to your callback that deflates to the open zip file handle.
+* New deflated entries either use, wrap or just provide a *ZZDeflateOutputStream* instance to your callback that deflates to the open zip file handle.
 
-* New stored entries either wrap or just provide a ZZStoreOutputStream instance to your callback that stores to the open zip file handle.
+* New stored entries either wrap or just provide a *ZZStoreOutputStream* instance to your callback that stores to the open zip file handle.
 
 ### Zip file rewriting
 
-If you are updating an existing zip file, we will skip reading and writing any initial unchanged entries. This idea reduces disk thrashing for document formats that keep large unchanging files toward the zip file start, and small changing files toward the zip file end. For example, a HTML editor could keep a self-contained website's images at zip file start and its actual HTML at zip file end, and only have to pay for writing out the HTML when that changes. And if the entries at the end are compressed, the zip file write may end up faster than writing the entries to separate files.
+If you are updating an existing zip file, we will skip reading and writing any initial unchanged entries. This idea reduces disk thrashing for document formats that keep large unchanging files toward the zip file start, and small changing files toward the zip file end.
+
+For example, a HTML editor could keep a self-contained website's images at zip file start and its actual HTML at zip file end, and only have to pay for writing out the HTML when that changes.
+
+If the entries at the end are compressed, the zip file write may end up faster than writing the entries as separate files.
 
 ## File format compatibility
 
