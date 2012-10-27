@@ -8,7 +8,7 @@ The *ZZArchiveEntry* class is a class cluster that serves as a facade for both e
 
 ### Streaming support
 
-Mac OS X and iOS developers typically use a combination of *NSData*, *NSInputStream*/*NSOutputStream* and *CGDataProviderRef*/*CGDataConsumerRef* classes to move data in and out of disk files. We support all of these methods.
+Mac OS X and iOS developers typically use a combination of *NSData*, *NSInputStream* / *NSOutputStream* and *CGDataProviderRef* / *CGDataConsumerRef* classes to move data in and out of disk files. We support all of these methods.
 
 ## Efficient implementation
 
