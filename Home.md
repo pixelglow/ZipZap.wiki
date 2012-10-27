@@ -7,3 +7,5 @@ The zip file is an ideal container for compound Objective-C documents. Zip files
 - **File format compatibility**: Since *zipzap* closely follows the [zip file format specification](http://www.pkware.com/documents/casestudies/APPNOTE.TXT), it is works with most Mac, Linux and Windows zip tools.
 
 [[Design]]
+
+Used by [Instaviz](http://instaviz.com).
