@@ -12,19 +12,19 @@ Mac OS X and iOS developers typically use a combination of *NSData*, *NSInputStr
 
 ## Efficient implementation
 
-### Zip file reading
+### Reading
 
 Instead of explicitly reading in portions of the zip file, we make a read-only memory map of the entire content. So when memory runs low, the operating system can just discard parts of the zip file in memory  instead of paging it to the swap file (Mac OS X) or running out of usable memory (iOS).
 * Existing deflated entries either use, wrap or just return a *ZZInflateInputStream* instance that inflates the entry data from the memory map.
 * Existing stored entries either use, wrap or just return the raw entry data from the memory map.
 
-### Zip file writing
+### Writing
 
 You supply new entry content just-in-time while writing out the zip file, instead of all-at-once before writing. This technique uses blocks that are called back while writing to the open zip file handle. In particular, you can use streaming API like *NSStream* and *CGDataConsumerRef* to save even more memory.
 * New deflated entries either use, wrap or just provide a *ZZDeflateOutputStream* instance to your callback that deflates to the open zip file handle.
 * New stored entries either wrap or just provide a *ZZStoreOutputStream* instance to your callback that stores to the open zip file handle.
 
-### Zip file rewriting
+### Rewriting
 
 If you are updating an existing zip file, we will skip reading and writing any initial unchanged entries. This idea reduces disk thrashing for document formats that keep large unchanging files toward the zip file start, and small changing files toward the zip file end.
 
@@ -44,7 +44,9 @@ If the entries at the end are compressed, the zip file write may end up faster t
 
 ### File formats
 
-* *plist*
+* **binary plist**. Both Mac OS X and iOS support this format well with an extensive Objective-C API. Somewhat easy to inspect. Little support on other platforms. No compression. When reading or writing, need to process entire file.
+* **sqlite**. Both Mac OS X and iOS support this format, but with a C API. Somewhat hard to inspect. Some support on other platforms. No compression. When reading or writing, need only process relevant parts.
+* **CoreData** (sqlite store). Both Mac OS X and iOS support this format with an extensive Objective-C API. Hard to inspect. Little support on other platforms. No compression. When reading or writing, need only process relevant parts.
 
 ### Libraries
 
