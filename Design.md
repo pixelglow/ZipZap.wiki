@@ -2,6 +2,12 @@
 
 ### Archive classes
 
+We use the familiar Foundation idiom of a container class *ZZArchive* and its mutable subclass *ZZMutableArchive*.
+
+*ZZArchive* keeps an array of *ZZArchiveEntry*.
+
+*ZZMutableArchive* allows its entries to be overwritten with a different array, which actually writes them out to disk. This array can contain any combination of existing and new *ZZArchiveEntry*.
+
 ### Archive entry classes
 
 The *ZZArchiveEntry* class is a class cluster that serves as a facade for both existing ( *ZZOldArchiveEntry* ) and new ( *ZZNewArchiveEntry* ) entries. You can inspect zip entry fields through the corresponding property.
