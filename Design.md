@@ -44,10 +44,10 @@ If the entries at the end are compressed, the zip file write may end up faster t
 
 ### File formats
 
-* **binary plist**. Both Mac OS X and iOS support this format well with an extensive Objective-C API. Somewhat easy to inspect. Little support on other platforms. No compression. When reading or writing, need to process entire file.
-* **sqlite**. Both Mac OS X and iOS support this format, but with a C API. Somewhat hard to inspect. Some support on other platforms. No compression. When reading or writing, need only process relevant parts.
-* **CoreData** (sqlite store). Both Mac OS X and iOS support this format with an extensive Objective-C API. Hard to inspect. Little support on other platforms. No compression. When reading or writing, need only process relevant parts.
+* **binary plist**. Both Mac OS X and iOS support this format well with an extensive Objective-C API. Somewhat easy to casually inspect. Little support on other platforms. No compression. When reading or writing, need to process entire file. Cannot stream large files.
+* **sqlite**. Both Mac OS X and iOS support this format, but with a C API. Somewhat hard to casually inspect. Some support on other platforms. No compression. When reading or writing, need only process relevant parts. Cannot stream large files.
+* **CoreData** (sqlite store). Both Mac OS X and iOS support this format with an extensive Objective-C API. Hard to inspect. Little support on other platforms. No compression. When reading or writing, need only process relevant parts. Cannot stream large files.
 
 ### Libraries
 
-* *minizip*
+* [**minizip**](http://www.winimage.com/zLibDll/minizip.html). 
