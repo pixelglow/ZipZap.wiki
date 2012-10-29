@@ -50,4 +50,4 @@ If the entries at the end are compressed, the zip file write may end up faster t
 
 ### Libraries
 
-* [**minizip**](http://www.winimage.com/zLibDll/minizip.html). 
+* [**minizip**](http://www.winimage.com/zLibDll/minizip.html). Part of the *zlib* distribution, very popular. C API. Good support for Zip64, encryption. Browsing entries is through first/next iterating functions. When rewriting, only supports appending; no inserting, replacing or deleting. Can stream large files.
