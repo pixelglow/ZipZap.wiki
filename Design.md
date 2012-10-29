@@ -6,7 +6,7 @@ We use the familiar Foundation idiom of a container class *ZZArchive* and its mu
 
 *ZZArchive* keeps an array of *ZZArchiveEntry*.
 
-*ZZMutableArchive* allows its entries to be overwritten with a different array, which actually writes them out to disk. This array can contain any combination of existing and new *ZZArchiveEntry*.
+*ZZMutableArchive* allows its entries to be overwritten with a different array, which actually then writes them out to disk. This array can contain any combination of existing and new *ZZArchiveEntry*.
 
 ### Archive entry classes
 
