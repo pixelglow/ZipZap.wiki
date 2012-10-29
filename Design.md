@@ -27,16 +27,18 @@ You supply new entry content just-in-time while writing out the zip file, instea
 ### Zip file rewriting
 
 If you are updating an existing zip file, we will skip reading and writing any initial unchanged entries. This idea reduces disk thrashing for document formats that keep large unchanging files toward the zip file start, and small changing files toward the zip file end.
+
 For example, a HTML editor could keep a self-contained website's images at zip file start and its actual HTML at zip file end, and only have to pay for writing out the HTML when that changes.
+
 If the entries at the end are compressed, the zip file write may end up faster than writing the entries as separate files.
 
 ## File format compatibility
 
-*Zipzap* closely follows the zip file format specification. In particular, we support reading xxx. However any data descriptors need to be prefaced with the right signature. We currently don't support Zip64 or encrypted zip files (but we could, in the future).
+*zipzap* closely follows the [zip file format specification](http://www.pkware.com/documents/casestudies/APPNOTE.TXT). In particular, we support reading version 1.0 and above. However, any data descriptors present need to be prefaced with a signature. We currently don't support Zip64 or encrypted zip files (but we could, in the future).
 
-*Zipzap* writes xxx.
+*zipzap* writes version 3.0 zip files with UNIX file compatibility, just like the Mac OS X GUI and CLI *zip* tools do. 
 
-*Zipzap* features an extensive unit test suite that tests the library against the command-line zip, unzip and zipinfo tools.
+*zipzap* features an extensive unit test suite that tests the library against the CLI *zip*, *unzip* and *zipinfo* tools.
 
 ## Alternatives
 
