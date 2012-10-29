@@ -9,9 +9,9 @@ The zip file is an ideal container for compound Objective-C documents. Zip files
 ###Resources
 
 * API documentation:
-  * ZZArchive
-  * ZZMutableArchive
-  * ZZArchiveEntry
+  * [ZZArchive](http://pixelglow.github.com/zipzap/api/Classes/ZZArchive.html)
+  * [ZZMutableArchive](http://pixelglow.github.com/zipzap/api/Classes/ZZMutableArchive.html)
+  * [ZZArchiveEntry](http://pixelglow.github.com/zipzap/api/Classes/ZZArchiveEntry.html)
 * [[Design rationale|Design]]
 * Client applications:
   * [Instaviz](http://instaviz.com), the diagram sketching app for iOS.
