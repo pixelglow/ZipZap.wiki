@@ -13,9 +13,10 @@ Writing a new zip file containing a directory:
      ]
                         error:nil];
 
-Unzip an existing zip file:
+Unzip an existing zip file to the file system:
 
-    NSFileManager *fileManager = [NSFileManager defaultManager];
+    NSFileManager* fileManager = [NSFileManager defaultManager];
+    NSURL* path = [NSURL fileURLWithPath:@"/tmp/old"];
     ZZArchive* archive = [ZZArchive archiveWithContentsOfURL:[NSURL fileURLWithPath:@"/tmp/old.zip"]];
     for (ZZArchiveEntry* entry in archive.entries)
     {
