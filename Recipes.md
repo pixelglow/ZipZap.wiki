@@ -25,7 +25,7 @@ Unzip an existing zip file to the file system:
         if (entry.fileMode & S_IFDIR)
             // check if directory bit is set
             [fileManager createDirectoryAtURL:targetPath
-                  withIntermediateDirectories:NO
+                  withIntermediateDirectories:YES
                                    attributes:nil
                                         error:nil];
         else
