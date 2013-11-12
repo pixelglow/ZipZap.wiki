@@ -44,4 +44,7 @@ Unzip an existing zip file to the file system:
                             atomically:NO];
             }
         }
+
+        // We are now done with the archive
+        archive = nil;
     }
