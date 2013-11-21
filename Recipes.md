@@ -39,7 +39,7 @@ Unzip an existing zip file to the file system:
                                             error:nil];
             
             [[entry newData] writeToURL:targetPath
-                             atomically:NO]];
+                             atomically:NO];
         }
     }
     
