@@ -1,33 +1,34 @@
 Replacing an entry in an existing zip file:
 
-	ZZMutableArchive* archive = [ZZMutableArchive archiveWithContentsOfURL:[NSURL fileURLWithPath:@"/tmp/old.zip"]];
-	NSMutableArray* entries = [archive.entries mutableCopy];
-	[entries replaceObjectAtIndex:replacingIndex
-					   withObject:[ZZArchiveEntry archiveEntryWithFileName:@"replacement.text"
-																  compress:YES
-																 dataBlock:^(NSError** error)
-								   {
-									   return [@"see you again, world" dataUsingEncoding:NSUTF8StringEncoding];
-								   }]];
-	[archive updateEntries:entries
-					 error:nil];
-
-
+    ZZMutableArchive* archive = [ZZMutableArchive archiveWithContentsOfURL:
+        [NSURL fileURLWithPath:@"/tmp/old.zip"]];
+    NSMutableArray* entries = [archive.entries mutableCopy];
+        [entries replaceObjectAtIndex:replacingIndex
+                           withObject:
+            [ZZArchiveEntry archiveEntryWithFileName:@"replacement.text"
+                                            compress:YES
+                                           dataBlock:^(NSError** error)
+            {
+                return [@"see you again, world" dataUsingEncoding:NSUTF8StringEncoding];
+            }]];
+    [archive updateEntries:entries
+                     error:nil];
 
 Writing a new zip file containing a directory:
 
-    ZZMutableArchive* newArchive = [ZZMutableArchive archiveWithContentsOfURL:[NSURL fileURLWithPath:@"/tmp/new.zip"]];
+    ZZMutableArchive* newArchive = [ZZMutableArchive archiveWithContentsOfURL:
+        [NSURL fileURLWithPath:@"/tmp/new.zip"]];
     [newArchive updateEntries:
-     @[
-     [ZZArchiveEntry archiveEntryWithDirectoryName:@"folder/"],
-     [ZZArchiveEntry archiveEntryWithFileName:@"folder/first.text"
-                                     compress:YES
-                                    dataBlock:^(NSError** error)
-      {
-          return [@"hello, world" dataUsingEncoding:NSUTF8StringEncoding];
-      }]
-     ]
-                        error:nil];
+    @[
+        [ZZArchiveEntry archiveEntryWithDirectoryName:@"folder/"],
+        [ZZArchiveEntry archiveEntryWithFileName:@"folder/first.text"
+                                        compress:YES
+                                       dataBlock:^(NSError** error)
+        {
+            return [@"hello, world" dataUsingEncoding:NSUTF8StringEncoding];
+        }]
+    ]
+                       error:nil];
 
 Unzip an existing zip file to the file system:
 
@@ -54,10 +55,7 @@ Unzip an existing zip file to the file system:
                                    attributes:nil
                                             error:nil];
             
-            [[entry newData] writeToURL:targetPath
+            [[entry newDataWithError:nil] writeToURL:targetPath
                              atomically:NO];
         }
     }
-    
-    // We are now done with the archive
-    archive = nil;
