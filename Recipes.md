@@ -9,7 +9,8 @@ Replacing an entry in an existing zip file:
                                             compress:YES
                                            dataBlock:^(NSError** error)
             {
-                return [@"see you again, world" dataUsingEncoding:NSUTF8StringEncoding];
+                return [@"see you again, world"
+                    dataUsingEncoding:NSUTF8StringEncoding];
             }]];
     [archive updateEntries:entries
                      error:nil];
