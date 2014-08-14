@@ -51,7 +51,8 @@ Unzip an existing zip file to the file system:
             // Some archives don't have a separate entry for each directory
             // and just include the directory's name in the filename.
             // Make sure that directory exists before writing a file into it.
-            [fileManager createDirectoryAtURL:[targetPath URLByDeletingLastPathComponent]
+            [fileManager createDirectoryAtURL:
+                 [targetPath URLByDeletingLastPathComponent]
                   withIntermediateDirectories:YES
                                    attributes:nil
                                             error:nil];
