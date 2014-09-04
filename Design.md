@@ -2,11 +2,11 @@
 
 ### Archive classes
 
-We use the familiar Foundation idiom of a container class *ZZArchive* and its mutable subclass *ZZMutableArchive*.
+We use the familiar Foundation idiom of a container class *ZZArchive*.
 
 *ZZArchive* keeps an array of *ZZArchiveEntry*.
 
-*ZZMutableArchive* allows its entries to be overwritten with a different array, which actually then writes them out to disk. This array can contain any combination of existing and new *ZZArchiveEntry*.
+*ZZArchive* allows its entries to be overwritten with a different array, which actually then writes them out to disk. This array can contain any combination of existing and new *ZZArchiveEntry*.
 
 ### Archive entry classes
 
