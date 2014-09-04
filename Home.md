@@ -11,6 +11,7 @@ The zip file is an ideal container for compound Objective-C documents. Zip files
 * API documentation: (currently pending [appledoc](http://gentlebytes.com/appledoc/) fix) 
 * [[Design rationale|Design]]
 * [[Recipes]]
+* [CocoaPod](http://cocoapods.org/?q=zipzap) dependency manager.
 * Client applications:
   * [Instaviz](http://instaviz.com), the diagram sketching app for iOS. Version 2.0 is currently in beta testing.
   * [CocoaDeveloper Quicklook Plugin](http://ipaql.kf-interactive.com), for previewing application and provision information.
