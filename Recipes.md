@@ -1,7 +1,8 @@
 Replacing an entry in an existing zip file:
 
-    ZZMutableArchive* archive = [ZZMutableArchive archiveWithContentsOfURL:
-        [NSURL fileURLWithPath:@"/tmp/old.zip"]];
+    ZZArchive* archive = [ZZArchive archiveWithURL:
+        [NSURL fileURLWithPath:@"/tmp/old.zip"]
+        error:nil];
     NSMutableArray* entries = [archive.entries mutableCopy];
         [entries replaceObjectAtIndex:replacingIndex
                            withObject:
@@ -17,8 +18,9 @@ Replacing an entry in an existing zip file:
 
 Writing a new zip file containing a directory:
 
-    ZZMutableArchive* newArchive = [ZZMutableArchive archiveWithContentsOfURL:
-        [NSURL fileURLWithPath:@"/tmp/new.zip"]];
+    ZZArchive* newArchive = [ZZArchive archiveWithURL:
+        [NSURL fileURLWithPath:@"/tmp/new.zip"]
+        error:nil];
     [newArchive updateEntries:
     @[
         [ZZArchiveEntry archiveEntryWithDirectoryName:@"folder/"],
@@ -35,7 +37,7 @@ Unzip an existing zip file to the file system:
 
     NSFileManager* fileManager = [NSFileManager defaultManager];
     NSURL* path = [NSURL fileURLWithPath:@"/tmp/old"];
-    ZZArchive* archive = [ZZArchive archiveWithContentsOfURL:[NSURL fileURLWithPath:@"/tmp/old.zip"]];
+    ZZArchive* archive = [ZZArchive archiveWithURL:[NSURL fileURLWithPath:@"/tmp/old.zip"] error:nil];
     for (ZZArchiveEntry* entry in archive.entries)
     {
         NSURL* targetPath = [path URLByAppendingPathComponent:entry.fileName];
