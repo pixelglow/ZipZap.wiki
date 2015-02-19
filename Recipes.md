@@ -18,8 +18,9 @@ Replacing an entry in an existing zip file:
 
 Writing a new zip file containing a directory:
 
-    ZZArchive* newArchive = [ZZArchive archiveWithURL:
+    ZZArchive* newArchive = [[ZZArchive alloc] initWithURL:
         [NSURL fileURLWithPath:@"/tmp/new.zip"]
+        options: @{ZZOpenOptionsCreateIfMissingKey: @YES}
         error:nil];
     [newArchive updateEntries:
     @[
